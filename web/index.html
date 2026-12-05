@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch upgrade agent · Acme Telco</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+
+<div id="top-actions">
+  <button id="new-session-top" type="button" title="Open a fresh branch case">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M10 4.5v11M4.5 10h11"/>
+    </svg>
+    New case
+  </button>
+  <button id="controls-toggle" type="button" aria-controls="controls-panel" aria-expanded="false">
+    <span class="status-dot" aria-hidden="true"></span>
+    Demo controls
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M3 5h8m3 0h3M3 10h3m3 0h8M3 15h7m3 0h4"/>
+      <circle cx="12.5" cy="5" r="1.5"/><circle cx="7.5" cy="10" r="1.5"/><circle cx="11.5" cy="15" r="1.5"/>
+    </svg>
+  </button>
+</div>
+
+<aside id="itinerary-rail">
+  <div class="itin-head">
+    <span class="itin-title">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="3" y="6.5" width="14" height="10.5" rx="2"/>
+        <path d="M7.3 6.5V5a1.5 1.5 0 0 1 1.5-1.5h2.4A1.5 1.5 0 0 1 12.7 5v1.5M3 10.5h14"/>
+      </svg>
+      Branch summary
+    </span>
+    <span id="itin-count">0 sites</span>
+  </div>
+  <div id="itin-items"></div>
+  <div class="itin-foot">
+    <div class="itin-total-row"><span>Submitted orders</span><strong id="itin-total">0</strong></div>
+  </div>
+</aside>
+
+<div id="controls-backdrop"></div>
+<aside id="controls-panel" aria-labelledby="controls-title" inert>
+  <div class="controls-scroll">
+    <div class="controls-header">
+      <div><h2 id="controls-title">Demo controls</h2><p>Choose the model and faults for a fresh case.</p></div>
+      <button id="controls-close" type="button" aria-label="Close demo controls">×</button>
+    </div>
+    <div class="controls-backend"><span class="controls-backend-icon" aria-hidden="true">◆</span><div>Runtime<strong id="worker-label">Checking Worker…</strong></div></div>
+    <section class="controls-section" aria-labelledby="mode-section">
+      <p class="control-section-label" id="mode-section">Execution mode</p>
+      <label class="control-row"><span class="control-copy"><strong>Model provider</strong></span>
+        <select id="mode" aria-label="Model provider"><option value="live">Live OpenAI</option><option value="rehearsal">Scripted rehearsal</option></select>
+      </label>
+    </section>
+    <section class="controls-section" aria-labelledby="fault-section">
+      <p class="control-section-label" id="fault-section">Failure injection</p>
+      <div class="control-list">
+        <label class="control-row toggle"><span class="control-copy"><strong>St. Louis current service speed</strong><span>Four HTTP 503 responses, then recovery.</span></span><span class="switch"><input type="checkbox" id="st_louis_fault" checked><span class="switch-track"></span></span></label>
+        <label class="control-row toggle"><span class="control-copy"><strong>Tulsa router capacity</strong><span>Four HTTP 503 responses, then recovery.</span></span><span class="switch"><input type="checkbox" id="tulsa_fault"><span class="switch-track"></span></span></label>
+        <label class="control-row toggle"><span class="control-copy"><strong>Lost order response</strong><span>Commit the order and return one HTTP 503.</span></span><span class="switch"><input type="checkbox" id="lost_response"><span class="switch-track"></span></span></label>
+      </div>
+    </section>
+    <p class="control-copy" id="runtime-command" hidden></p>
+  </div>
+</aside>
+<div class="main-col">
+<main>
+  <div id="chat">
+    <div id="hero">
+      <img class="logo-img" src="/assets/temporal-logo.png" alt="Temporal" width="54" height="54">
+      <h1>Branch upgrade agent</h1>
+      <p class="sub">Acme Telco service representative · <span id="mode-label">Connecting…</span></p>
+      <span id="conv-id"></span>
+      <p id="case-status" aria-live="polite"></p>
+    </div>
+    <div id="transcript"></div>
+  </div>
+</main>
+
+<footer>
+  <form id="composer">
+    <textarea id="input" rows="1" aria-label="Customer upgrade request" placeholder="Enter a branch and requested speed…" autocomplete="off"></textarea>
+    <button id="send" type="submit" aria-label="Send">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 10 6-6 6 6M10 4v12"/></svg>
+    </button>
+  </form>
+</footer>
+</div>
+
+<div id="error" role="alert"></div>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

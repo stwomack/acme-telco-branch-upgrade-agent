@@ -1,0 +1,17 @@
+[project]
+name = "acme-telco"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "temporalio==1.37.0",
+  "temporalio-openai-agents==2.0.0",
+  "openai-agents==0.24.0",
+  "fastapi==0.165.2",
+  "uvicorn==0.55.0",
+  "httpx==0.29.0",
+  "python-dotenv==1.2.4",
+  "psutil==7.2.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "playwright==1.65.3"]
